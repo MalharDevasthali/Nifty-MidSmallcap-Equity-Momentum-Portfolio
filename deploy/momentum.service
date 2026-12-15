@@ -1,0 +1,19 @@
+# systemd unit for the Momentum bot. Install on the server:
+#   sudo cp deploy/momentum.service /etc/systemd/system/momentum.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now momentum
+# Change the paths below if the repo isn't at /home/ubuntu/Momentum-20-Monthly.
+[Unit]
+Description=Momentum 20 bot (web page on 127.0.0.1:8001 + month-end scheduler)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/Momentum-20-Monthly
+ExecStart=/home/ubuntu/Momentum-20-Monthly/.venv/bin/python app.py --no-browser
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,41 @@
+universe_index: Nifty MidSmallcap 400
+keep_graduates: true
+graduate_index: Nifty 100
+num_stocks: 20
+lookback_months: 12
+exit_rank: 30
+min_price: 10.0
+min_avg_traded_value_cr: 2.0
+liquidity_months: 6
+scan_time: '15:10'
+order_deadline: '15:25'
+order_type: MARKET
+dp_charge_per_sell: 15.34
+withdraw_trigger_pct: 15.0
+withdraw_pct: 2.0
+exclude_symbols:
+- LIQUIDCASE
+- GOLDBEES
+- SILVERBEES
+mode: confirm
+kite_cash_to_use: 0.0
+prefetch_time: 08:45
+holidays:
+- '2026-01-15'
+- '2026-01-26'
+- '2026-03-03'
+- '2026-03-26'
+- '2026-03-31'
+- '2026-04-03'
+- '2026-04-14'
+- '2026-05-01'
+- '2026-05-28'
+- '2026-06-26'
+- '2026-09-14'
+- '2026-10-02'
+- '2026-10-20'
+- '2026-11-10'
+- '2026-11-24'
+- '2026-12-25'
+kite_env_file: .env
+kite_token_file: ../5-Min-Reversal/access_token.txt

@@ -1,0 +1,12 @@
+model,ranking,exit_rank,cagr,value_lakh,trades_per_year,live,cagr_price_filter
+3m / rank 20,3-month,20.0,15.9,4.2,271.0,no,17.7
+3m / rank 30,3-month,30.0,17.5,4.82,231.0,no,20.2
+3m / rank 40,3-month,40.0,15.5,4.06,209.0,no,20.1
+6m / rank 20,6-month,20.0,24.5,8.46,205.0,no,22.6
+6m / rank 30,6-month,30.0,26.9,10.18,152.0,no,24.1
+6m / rank 40,6-month,40.0,28.2,11.24,127.0,yes,24.0
+12m / rank 20,12-month,20.0,28.1,11.16,150.0,no,25.9
+12m / rank 30,12-month,30.0,30.5,13.42,99.0,no,28.0
+12m / rank 40,12-month,40.0,29.9,12.8,76.0,no,25.9
+Nifty MidSmallcap 400 index,Benchmark,,14.9,3.88,,no,
+"6m / rank 40, graduates sold",Side check,40.0,28.6,11.6,128.0,no,

@@ -1,0 +1,13 @@
+# Virtual environment
+.venv/
+
+# Secrets (Kite API key and secret)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Ledger, cached data and logs
+data/
+logs/
