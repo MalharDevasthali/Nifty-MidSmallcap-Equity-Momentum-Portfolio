@@ -52,9 +52,10 @@ How I got there:
    NSE press releases and used price data that includes delisted stocks.
 3. **Test a grid, not one setting.** A single good number can be luck. When neighbouring settings all do
    well, as the 6- and 12-month rows do, the effect is more likely real.
-4. **Go live, then let the data overrule me.** I started with 6-month ranking and a top-40 exit. The grid
-   showed 12 months with a top-30 exit was better over the full period *and* traded less, so I switched.
-   6-month / top-40 led at most year ends; the gap opened only in 2025–26.
+4. **Choose on structure, not on rank.** I went live with 6-month ranking and a top-40 exit. Against the
+   12-month / top-30 setup it's a tie: each won 5 of the 10 years, and most of the CAGR gap comes from 2026
+   alone. So I didn't pick the "winner". I picked 12-month / top-30 because it trades about 22% less, a
+   saving in costs and tax that repeats every year, and accepted its deeper bad years (−30% in 2018).
 5. **Test the extras and drop what doesn't help.** A minimum share-price filter cost returns on the
    variants I trade, so it went. Stocks that graduate into the Nifty 100 are kept while their rank holds:
    selling them made no real difference.
