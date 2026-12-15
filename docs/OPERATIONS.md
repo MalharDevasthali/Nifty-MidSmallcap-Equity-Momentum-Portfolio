@@ -46,7 +46,7 @@ reachable only over Tailscale.
 ```bash
 cd /home/ubuntu
 git clone https://github.com/<you>/Nifty-MidSmallcap-Equity-Momentum-Portfolio.git
-cd Momentum-20-Monthly
+cd Nifty-MidSmallcap-Equity-Momentum-Portfolio
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env
@@ -62,7 +62,7 @@ server. (nseindia.com often refuses even the PC; the `holidays` list in config.y
 on the PC afterwards, so only one ledger is in use. From the PC, for example:
 
 ```bash
-scp -r data ubuntu@<your-server>:/home/ubuntu/Momentum-20-Monthly/
+scp -r data ubuntu@<your-server>:/home/ubuntu/Nifty-MidSmallcap-Equity-Momentum-Portfolio/
 ```
 
 Then start it and publish the page:

@@ -61,29 +61,55 @@ How I got there:
 6. **Accept the bad years.** Momentum lagged badly in 2018 and 2025. The rules don't change because of
    one rough year.
 
-## The live bot
+## Engineering
 
-On the last trading day of each month:
+The bot turns a monthly decision into a safe, mostly hands-off routine. On the last trading day:
 
-1. **8:45 AM:** fetch daily candles for the whole universe.
-2. **3:10 PM:** rank with live prices and build the plan: what to sell, and what to buy to get back to 20
-   equal-weight stocks.
-3. **Confirm:** a web page shows every order with its reason and charges, and waits for my approval.
-4. **By 3:25 PM:** place the orders, track fills, record the real charges.
+1. **8:45 AM:** fetch a year of daily candles for all 400 stocks, so the afternoon run is quick.
+2. **3:10 PM:** rank with live prices and build the plan: what to sell, what to buy, how many shares.
+3. **Confirm:** a web page shows every order with its reason and its charges, and waits for my OK.
+4. **By 3:25 PM:** sells go first, their money funds the buys, and every fill is tracked.
 
-A SQLite ledger keeps the strategy's own holdings separate from anything else in the account.
+What makes it trustworthy:
 
-| File | Role |
+- **Its own book.** A SQLite ledger records what *this strategy* owns, separate from anything else in the
+  Kite account. It can never sell a stock it didn't buy, and it reports CAGR, 12-month return and XIRR.
+- **Real costs, not estimates.** After each fill it pulls Zerodha's own contract-note charges for that
+  exact price and quantity, so the ledger's cash matches Kite's to the rupee.
+- **Money handled carefully.** Before buying it checks the funds. If they're short, it offers to add money
+  or shrink every new buy by the same percentage, and never places a half-funded plan.
+- **Guards on every order.** No order after the 3:25 PM deadline, no ETFs or excluded symbols, and the
+  scheduled run never places twice on one day. A missed month-end run is flagged, never run late by itself.
+- **Survives a flaky outside world.** Kite calls retry on network errors and rate limits. The index list
+  and NSE's holiday calendar are cached, so a website that's down falls back to the last good copy.
+
+| File | What it does |
 |---|---|
-| [strategy.py](strategy.py) | Filters, ranking, the plan, sizing, returns |
-| [executor.py](executor.py) | Orders and fills |
-| [ledger.py](ledger.py) | The strategy's own book |
-| [app.py](app.py) | Web page and month-end scheduler |
-| [config.yaml](config.yaml) | Every rule's number |
-| [pipeline/index_history.py](pipeline/index_history.py) | Rebuilds the index's past members from NSE press releases |
-| [docs/OPERATIONS.md](docs/OPERATIONS.md) | Deploying and running it |
+| [strategy.py](strategy.py) | Filters, ranking, the sell/buy plan, sizing, CAGR and XIRR |
+| [executor.py](executor.py) | Sells first, waits for fills, then buys; records charges |
+| [ledger.py](ledger.py) | The strategy's own book of holdings and cash flows (SQLite) |
+| [kite_client.py](kite_client.py) | Every Kite call, with retries and the IPv4-only network fix |
+| [universe.py](universe.py) | Index members and holidays, cached with a fallback |
+| [app.py](app.py), [static/](static/) | Web page (FastAPI) and the month-end scheduler (APScheduler) |
+| [pipeline/index_history.py](pipeline/index_history.py) | Rebuilds the index's past members from 365 NSE press releases |
 
-**Stack:** Python, pandas, FastAPI, APScheduler, SQLite, Kite Connect, AWS, systemd, Tailscale.
+## Deployment (AWS)
+
+It runs on the same **AWS Lightsail** server in **Mumbai** as my
+[intraday options bot](https://github.com/MalharDevasthali/nifty-fno-intraday-reversal):
+
+- **Server:** Ubuntu with a **static IP** whitelisted with Zerodha, as Kite requires for order APIs. AWS
+  also gives the server an IPv6 address, which Kite refuses, so the bot forces all its traffic over IPv4.
+- **Process:** a **systemd** service that restarts on a crash, with the clock in IST everywhere.
+- **Access:** the page listens only on the server and is published over **HTTPS with Tailscale**, so only
+  my own devices can reach it. No public port is open.
+- **One login, two bots:** Kite needs a fresh login every day. Both bots read one shared token file, so a
+  single login serves both.
+
+Setup and day-to-day running: [docs/OPERATIONS.md](docs/OPERATIONS.md).
+
+**Stack:** Python, pandas, FastAPI, APScheduler, SQLite, Kite Connect, pdfplumber, matplotlib, AWS
+Lightsail, systemd, Tailscale.
 
 ## Limitations
 
