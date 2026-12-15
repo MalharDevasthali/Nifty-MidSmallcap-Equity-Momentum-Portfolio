@@ -1,4 +1,6 @@
-# Momentum 20: a monthly momentum portfolio on NSE mid and small caps
+# Nifty MidSmallcap Equity Momentum Portfolio
+
+**Momentum 20**: a monthly, rules-based momentum portfolio on NSE mid and small caps.
 
 A rules-based stock portfolio that I designed, backtested across 9 parameter sets on 10 years of NSE data,
 and run live on Zerodha Kite. Once a month it ranks the Nifty MidSmallcap 400 by past return, keeps the

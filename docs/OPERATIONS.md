@@ -45,7 +45,7 @@ reachable only over Tailscale.
 
 ```bash
 cd /home/ubuntu
-git clone https://github.com/<you>/momentum-20.git
+git clone https://github.com/<you>/Nifty-MidSmallcap-Equity-Momentum-Portfolio.git
 cd Momentum-20-Monthly
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
