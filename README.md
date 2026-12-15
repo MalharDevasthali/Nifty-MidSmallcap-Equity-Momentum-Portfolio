@@ -28,6 +28,14 @@ stock**. I tested 3 values of each, 9 combinations in all.
 
 ![CAGR of 9 models](results/cagr_by_model.png)
 
+CAGR, and what ₹1 lakh became:
+
+| Ranking | Exit below rank 20 | Exit below rank 30 | Exit below rank 40 |
+|---|---:|---:|---:|
+| **3-month** | 15.9% · ₹4.2 L | 17.5% · ₹4.8 L | 15.5% · ₹4.1 L |
+| **6-month** | 24.5% · ₹8.5 L | 26.9% · ₹10.2 L | 28.2% · ₹11.2 L *(first live)* |
+| **12-month** | 28.1% · ₹11.2 L | **30.5% · ₹13.4 L** *(live now)* | 29.9% · ₹12.8 L |
+
 > [!TIP]
 > **Measure momentum over 12 months, not 3.** Short-term returns are mostly noise: the 3-month variants
 > barely beat the index and traded twice as often.
@@ -45,7 +53,8 @@ How I got there:
 3. **Test a grid, not one setting.** A single good number can be luck. When neighbouring settings all do
    well, as the 6- and 12-month rows do, the effect is more likely real.
 4. **Go live, then let the data overrule me.** I started with 6-month ranking and a top-40 exit. The grid
-   showed 12 months with a top-30 exit was better *and* traded less, so I switched.
+   showed 12 months with a top-30 exit was better over the full period *and* traded less, so I switched.
+   6-month / top-40 led at most year ends; the gap opened only in 2025–26.
 5. **Test the extras and drop what doesn't help.** A minimum share-price filter cost returns on the
    variants I trade, so it went. Stocks that graduate into the Nifty 100 are kept while their rank holds:
    selling them made no real difference.
