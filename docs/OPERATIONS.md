@@ -26,16 +26,16 @@ Nifty MidSmallcap 400 by 6-month return, sell what dropped out of the top `exit_
 
 ## On the AWS server
 
-Same setup as 5-Min-Reversal: Ubuntu on AWS Lightsail, systemd keeps `app.py` running (restarted on a crash),
+Ubuntu on AWS Lightsail, systemd keeps `app.py` running (restarted on a crash),
 reachable only over Tailscale.
 
 - **Page:** https://<your-server>.ts.net:8443. `app.py` listens on `127.0.0.1:8001` only, and
   `tailscale serve` publishes it over HTTPS to your Tailscale devices. The page has no password of its own.
-- **Kite login:** press **Login to Kite** on the page. It opens the Reversal page's login
-  (https://<your-server>.ts.net/kite/login), because Kite's one redirect URL points at the
-  Reversal page (`/kite/callback`). That page saves the day's token to the shared file
+- **Kite login:** press **Login to Kite** on the page. It opens the Kite login app on the same server
+  (https://<your-server>.ts.net/kite/login), because Kite's one redirect URL points at that
+  login app (`/kite/callback`). That app saves the day's token to the shared file
   `/home/ubuntu/kite/access_token.txt`; this bot re-reads it, so the badge turns green within a few seconds
-  without a restart. A login done straight on the Reversal page works the same way. Reversal's app must be
+  without a restart. A login done straight on the login app works the same way. The login app must be
   running for the login.
 - **Orders leave over IPv4 only**, the address whitelisted on Kite (AWS also gives the server IPv6, which Kite
   refuses).
@@ -53,8 +53,8 @@ cp .env.example .env
 nano .env
 ```
 
-Fill in `KITE_API_KEY` / `KITE_API_SECRET` (same Kite app as Reversal) and check `KITE_TOKEN_FILE` is the same
-path as in Reversal's `.env`.
+Fill in `KITE_API_KEY` / `KITE_API_SECRET` (same Kite app as the login app) and check `KITE_TOKEN_FILE` is the same
+path as in the login app's `.env`.
 
 **Copy `data/` from the PC** (it isn't in Git): `data/ledger.db` is the momentum book, the only record of what
 this bot owns. `data/universe_*.csv` comes along too: it's the fallback if niftyindices.com refuses the
@@ -133,7 +133,7 @@ unless you've changed that setting yourself. To go back to a default, delete its
 | Key | Default | |
 |---|---|---|
 | `KITE_API_KEY`, `KITE_API_SECRET` | | Kite Connect app |
-| `KITE_TOKEN_FILE` | `kite_token_file` in config.yaml | Shared daily token, written by the Reversal page |
+| `KITE_TOKEN_FILE` | `kite_token_file` in config.yaml | Shared daily token, written by the login app |
 | `WEB_HOST`, `WEB_PORT` | `127.0.0.1`, `8001` | Where the page listens |
 | `PAGE_URL` | `https://<your-server>.ts.net:8443` | Shown in the startup log |
 | `LOGIN_PAGE_URL` | `https://<your-server>.ts.net/kite/login` | Where Login to Kite goes |
@@ -141,5 +141,5 @@ unless you've changed that setting yourself. To go back to a default, delete its
 ## On the PC
 
 `.venv\Scripts\python.exe app.py` opens http://127.0.0.1:8001 in the browser (`--no-browser` to skip). The
-Login button still goes to the Reversal page on the server, so on the PC set `KITE_TOKEN_FILE` to a token file
+Login button still goes to the login app on the server, so on the PC set `KITE_TOKEN_FILE` to a token file
 that's kept up to date, or use the server.

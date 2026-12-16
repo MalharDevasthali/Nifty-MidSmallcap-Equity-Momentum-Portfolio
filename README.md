@@ -96,8 +96,7 @@ What makes it trustworthy:
 
 ## Deployment (AWS)
 
-It runs on the same **AWS Lightsail** server in **Mumbai** as my
-[intraday options bot](https://github.com/MalharDevasthali/nifty-fno-intraday-reversal):
+It runs on an **AWS Lightsail** server in **Mumbai**:
 
 - **Server:** Ubuntu with a **static IP** whitelisted with Zerodha, as Kite requires for order APIs. AWS
   also gives the server an IPv6 address, which Kite refuses, so the bot forces all its traffic over IPv4.
