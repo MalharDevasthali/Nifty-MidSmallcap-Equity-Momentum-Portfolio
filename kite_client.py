@@ -1,6 +1,6 @@
 """Zerodha Kite API calls: holdings, live prices, daily candles, orders, margins.
 
-The daily token comes from the shared file the 5-Min-Reversal page writes (see login.py). Every API call and
+The daily token comes from the shared file the Kite login page writes (see login.py). Every API call and
 its response goes to logs/api.log, which starts afresh each day (old days kept 90 days).
 """
 import json
@@ -41,7 +41,7 @@ _handler.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
 api_log.addHandler(_handler)
 
 # Kite whitelists one IPv4 address, but a server with IPv6 (AWS gives one) sends requests over IPv6 by
-# default, and Kite refuses those orders (it happened to 5-Min-Reversal on 2026-11-09). So every connection
+# default, and Kite refuses those orders (it happened on this server on 2026-11-09). So every connection
 # this process opens looks up IPv4 addresses only, leaving the whitelisted address as the only way out.
 _system_getaddrinfo = socket.getaddrinfo
 

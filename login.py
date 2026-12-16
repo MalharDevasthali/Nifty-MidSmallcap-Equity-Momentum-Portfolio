@@ -1,8 +1,8 @@
 """Kite login: the API key and secret from this folder's .env, and the daily access token.
 
-This bot doesn't log in to Kite itself. Kite's redirect URL points at the 5-Min-Reversal page
+This app doesn't log in to Kite itself. Kite's redirect URL points at a separate Kite login page
 (https://<your-server>.ts.net/kite/callback), which saves the day's token to one shared file
-(KITE_TOKEN_FILE in .env). This bot re-reads that file, so a login done on the Reversal page is picked up
+(KITE_TOKEN_FILE in .env). This app re-reads that file, so a login done on that page is picked up
 without a restart. File format, two lines: the IST date of the login (2026-11-07), then the access token.
 """
 import os
@@ -34,7 +34,7 @@ def env_value(env_file, key, default=""):
 
 def load_token(token_file):
     """Today's access token, or None if the file is missing or from an earlier day (dates in IST, as the
-    Reversal page writes them; the server's clock may be on UTC)."""
+    login page writes them; the server's clock may be on UTC)."""
     try:
         saved_date, token = Path(token_file).read_text().split()
     except (FileNotFoundError, PermissionError, ValueError):

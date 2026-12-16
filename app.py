@@ -2,7 +2,7 @@
 
 On the AWS server systemd keeps it running. It listens on 127.0.0.1:8001 only (.env: WEB_HOST, WEB_PORT) and
 `tailscale serve --https=8443` publishes it at https://<your-server>.ts.net:8443 (PAGE_URL in
-.env). Kite login happens on the 5-Min-Reversal page (LOGIN_PAGE_URL), which writes the shared daily token
+.env). Kite login happens on the separate Kite login page (LOGIN_PAGE_URL), which writes the shared daily token
 file (KITE_TOKEN_FILE). The scheduler only fires while this process runs, so it must be up (and Kite logged
 in) at scan_time on the last trading day of the month.
 
@@ -66,10 +66,10 @@ FIELDS = {
     "exclude_symbols": (list, "Never touched, plus every ETF (comma separated)"),
     "mode": (str, "paper (nothing placed) or confirm (orders only after you confirm). Auto is turned off."),
     "kite_cash_to_use": (float, "₹ of Kite free cash the next run may use; resets to 0 after a live run"),
-    "prefetch_time": (str, "IST, month-end morning: download candles before the reversal bot trades (HH:MM)"),
+    "prefetch_time": (str, "IST, month-end morning: download candles before the month-end scan (HH:MM)"),
     "holidays": (list, "Extra NSE holidays YYYY-MM-DD (NSE's own list is downloaded)"),
     "kite_env_file": (str, "Kite API key/secret file (this folder's .env)"),
-    "kite_token_file": (str, "Daily access token, shared with 5-Min-Reversal so one login serves both "
+    "kite_token_file": (str, "Daily access token, shared with the Kite login page so one login serves every app "
                              "(KITE_TOKEN_FILE in .env overrides this; read at start-up)"),
 }
 
@@ -210,9 +210,9 @@ def env(key, default):
 
 
 HOST = env("WEB_HOST", "127.0.0.1")
-PORT = int(env("WEB_PORT", "8001"))  # 5-Min-Reversal's page uses 8000
+PORT = int(env("WEB_PORT", "8001"))  # the Kite login page uses 8000
 PAGE_URL = env("PAGE_URL", "http://127.0.0.1:8001")
-# Kite's one redirect URL points at the Reversal page, so the login starts there too.
+# Kite's one redirect URL points at the Kite login page, so the login starts there too.
 LOGIN_PAGE_URL = env("LOGIN_PAGE_URL", "http://127.0.0.1:8000/kite/login")
 TOKEN_FILE = env("KITE_TOKEN_FILE", CONFIG["kite_token_file"])
 
